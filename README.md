@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# DevJobs SL — Interactive Job Board
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Live demo: devjobs-sl.lochanabandara116.workers.dev
 
-Currently, two official plugins are available:
+A searchable, filterable job board built as a frontend portfolio sample.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
+- React + TypeScript (Vite)
+- React Router (client-side routing)
+- Tailwind CSS v4
+- Cloudflare Pages (CI/CD from GitHub)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Features
+- Debounced search synced to URL query params
+- Stack + employment type filters
+- Pagination (6 per page, 25 mock jobs)
+- Loading skeletons, error state (search `boom`), empty state
+- Job detail route with refresh-safe SPA fallback (`public/_redirects`)
+- Saved jobs persisted in `localStorage`
+- AbortController race-condition safety
